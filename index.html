@@ -70,14 +70,14 @@ h1 .c{color:var(--cyan)}
 .btn svg{width:18px;height:18px}
 html[dir="rtl"] .flip{transform:scaleX(-1)}
 
-.stack{position:relative;height:520px}
-.stack .card{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55);border:1px solid var(--line);animation:float 7s ease-in-out infinite}
-.stack .card img{width:100%;height:100%;object-fit:cover}
-.stack .a{width:58%;aspect-ratio:4/5;inset-inline-start:0;top:30px;transform:rotate(-6deg);--r:-6deg}
-.stack .b{width:52%;aspect-ratio:4/5;inset-inline-end:0;top:0;animation-delay:-2s;--r:5deg;transform:rotate(5deg)}
-.stack .c{width:62%;aspect-ratio:16/9;inset-inline-start:18%;bottom:0;animation-delay:-4s;--r:-1deg;transform:rotate(-1deg)}
+.stack{position:relative;width:100%;max-width:520px;aspect-ratio:520/500;margin-inline:auto}
+.stack .card{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55);border:1px solid var(--line);animation:float 7s ease-in-out infinite;background:#000}
+.stack .card img,.stack .card video{width:100%;height:100%;object-fit:cover;display:block}
+.stack .a{width:40%;aspect-ratio:4/5;left:0;top:20%;--r:-7deg;transform:rotate(-7deg);opacity:.92}
+.stack .b{width:40%;aspect-ratio:4/5;right:0;top:20%;animation-delay:-2s;--r:7deg;transform:rotate(7deg);opacity:.92}
+.stack .c{width:46%;aspect-ratio:9/16;left:27%;top:0;z-index:2;border-radius:26px;border:6px solid #141b2d;box-shadow:0 40px 80px rgba(0,0,0,.65);animation-delay:-4s;--r:0deg}
 @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-12px) rotate(var(--r))}}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.stack{height:400px;max-width:460px;width:100%;margin:20px auto 0}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.stack{max-width:440px;margin-top:24px}}
 
 /* strip */
 .strip{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--surface)}
@@ -253,9 +253,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </div>
       </div>
       <div class="stack rv" aria-hidden="true">
-        <div class="card a"><img src="img/design-workshop.jpg" alt=""></div>
-        <div class="card b"><img src="img/hero-forma-poster.jpg" alt=""></div>
-        <div class="card c"><img src="img/forma-7.jpg" alt=""></div>
+        <div class="card a"><img src="img/sirah-print-2.jpg" alt=""></div>
+        <div class="card b"><img src="img/car-pard-types-1.jpg" alt=""></div>
+        <div class="card c"><video src="video/pard-silent-2.mp4" poster="img/pard-silent-2.jpg" muted autoplay loop playsinline preload="metadata"></video></div>
       </div>
     </div>
   </div>
@@ -333,6 +333,34 @@ const WORK = [
     title:{ar:"زيدان ستورز — متجر Shopify", en:"Zidan Stores — Shopify store"},
     desc:{ar:"متجر إلكتروني لوكيل مراتب، بهوية خضراء هادية: أقسام واضحة، صفحة منتج فيها اختيار المقاس والسعر بيتغير معاه، سلة، طلب عبر واتساب، وتجربة موبايل كاملة.", en:"An online store for a mattress dealer in a calm green identity: clear categories, a product page where the price follows the chosen size, cart, WhatsApp ordering and a full mobile experience."},
     client:{ar:"زيدان ستورز", en:"Zidan Stores"}, tools:"Shopify · UI", format:"Web · Mobile" },
+  { id:"sirah-why", type:"ai-video", pos:"center 40%", video:"video/sirah-why.mp4", images:["img/sirah-why.jpg"],
+    title:{ar:"سيرة — ليه سيرة؟", en:"SIRAH — Why SIRAH?"},
+    desc:{ar:"فيلم قصة البراند: سؤال كل يوم الصبح «ألبس إيه؟»، ومنه بدأت سيرة، براند لبس محتشم لكل بنت عايزة تبان مختلفة من غير ما تتنازل. ختامه إعلان أول كولكشن في يناير.", en:"The brand-story film: the daily “what do I wear?” question that started SIRAH, a modest-wear label for every girl who wants to stand out without compromise. It closes on the first collection, coming in January."},
+    client:{ar:"سيرة", en:"SIRAH"}, tools:"AI video", format:"9:16 · 25s" },
+  { id:"sirah-thread", type:"ai-video", pos:"center 40%", video:"video/sirah-thread.mp4", images:["img/sirah-thread.jpg"],
+    title:{ar:"سيرة — الخيط بيوصل", en:"SIRAH — The thread connects"},
+    desc:{ar:"تيزر سينمائي: بيت قديم، ماكينة خياطة، وخيط بيتحول لقطعة. بيكشف شعار سيرة ويعلن أول كولكشن في يناير.", en:"A cinematic teaser: an old house, a sewing machine, and a thread that becomes a garment. It reveals the SIRAH mark and announces the first collection in January."},
+    client:{ar:"سيرة", en:"SIRAH"}, tools:"AI video", format:"9:16 · 25s" },
+  { id:"pard-silent-1", type:"ai-video", pos:"center 40%", video:"video/pard-silent-1.mp4", images:["img/pard-silent-1.jpg"],
+    title:{ar:"بارد — القطعة المنسية", en:"PARD — The forgotten piece"},
+    desc:{ar:"ريل صامت من غير كلام: دولاب قديم وقطعة نسيتي إنها موجودة، والنهارده هتتلبس. بيقدّم بارد كخزانة إلكترونية فيها أكتر مما تفتكر.", en:"A wordless reel: an old wardrobe and a piece you forgot you owned, finally worn today. It introduces PARD as a digital closet holding more than you remember."},
+    client:{ar:"بارد PARD", en:"PARD ClosetAi"}, tools:"AI video", format:"9:16 · 15s" },
+  { id:"pard-silent-2", type:"ai-video", pos:"center 40%", video:"video/pard-silent-2.mp4", images:["img/pard-silent-2.jpg"],
+    title:{ar:"بارد — الخيط الذهبي", en:"PARD — The golden thread"},
+    desc:{ar:"ريل صامت: خيط دهبي بيلف بين قطع الدولاب ويجمعها لحد ما تتقابل في طقم واحد. «هدومك بتكمّل بعض… بس محتاجة اللي يجمعها».", en:"A wordless reel: a golden thread winds through the wardrobe and brings pieces together into one outfit. “Your clothes complete each other, they just need someone to bring them together.”"},
+    client:{ar:"بارد PARD", en:"PARD ClosetAi"}, tools:"AI video", format:"9:16 · 15s" },
+  { id:"pard-silent-3", type:"ai-video", pos:"center 40%", video:"video/pard-silent-3.mp4", images:["img/pard-silent-3.jpg"],
+    title:{ar:"بارد — الظل", en:"PARD — The shadow"},
+    desc:{ar:"ريل صامت بالظل والنور: نفس الوقفة قدام الدولاب كل صبح، لحد ما القرار يبقى أسهل. «خلّي الدولاب يساعدك… وابدأي يومك بثقة».", en:"A wordless reel in light and shadow: the same pause at the wardrobe every morning, until the choice gets easier. “Let your wardrobe help, and start your day with confidence.”"},
+    client:{ar:"بارد PARD", en:"PARD ClosetAi"}, tools:"AI video", format:"9:16 · 15s" },
+  { id:"pard-pov", type:"ai-video", pos:"center 40%", video:"video/pard-pov.mp4", images:["img/pard-pov.jpg"],
+    title:{ar:"بارد — POV: إنت الدولاب", en:"PARD — POV: you’re the wardrobe"},
+    desc:{ar:"ريل كوميدي من وجهة نظر الدولاب: كل يوم نفس النظرة الحايرة. «أنا مليان هدوم… هي اللي مش عارفة تنسق».", en:"A comedy reel from the wardrobe’s point of view: the same puzzled look every day. “I’m full of clothes, she just can’t put them together.”"},
+    client:{ar:"بارد PARD", en:"PARD ClosetAi"}, tools:"AI video", format:"9:16 · 19s" },
+  { id:"pard-videocall", type:"ai-video", pos:"center 40%", video:"video/pard-videocall.mp4", images:["img/pard-videocall.jpg"],
+    title:{ar:"بارد — مكالمة فيديو", en:"PARD — The video call"},
+    desc:{ar:"ريل على شكل مكالمة فيديو: «هتلبسي إيه في الفرح بكره؟»، دولاب مليان والإجابة دايماً «ولا حاجة».", en:"A reel styled as a video call: “What are you wearing to the wedding tomorrow?” A full wardrobe, and the answer is always “nothing”."},
+    client:{ar:"بارد PARD", en:"PARD ClosetAi"}, tools:"AI video", format:"9:16 · 14s" },
   { id:"tumaili-film", type:"ai-video", video:"video/tumaili-film.mp4", images:["img/tumaili-film.jpg"],
     title:{ar:"بن الطميلي — فيلم البراند", en:"Bin Al-Tumaili — brand film"},
     desc:{ar:"فيلم قصير بيحكي أصل القهوة البدوية: الصحرا عند الغروب، دقّ البن، نار الحطب، وظهور شعار البراند في الآخر.", en:"A short film about the roots of Bedouin coffee: the desert at sunset, grinding the beans, a fire, and the brand mark revealed at the end."},
@@ -361,6 +389,69 @@ const WORK = [
     title:{ar:"إعلان سوشيال — رسايل وتعليقات", en:"Social ad — chats & comments"},
     desc:{ar:"إعلان معمول على شاشة موبايل: رسايل وتعليقات حقيقية الشكل بتحكي القصة بطريقة قريبة من الناس.", en:"An ad told through a phone screen: realistic chats and comments that tell the story in a relatable way."},
     client:{ar:"سوشيال ميديا", en:"Social media"}, tools:"AI video", format:"16:9 · 16s" },
+  { id:"podcast-divorce", type:"motion", pos:"center 6%", video:"video/podcast-divorce.mp4", images:["img/podcast-divorce.jpg"],
+    title:{ar:"الطلاق.. نعمة ولا نقمة؟", en:"Divorce: blessing or curse?"},
+    desc:{ar:"مقطع من بودكاست «كلام في العلاقات» مع أ. سحر عبد اللطيف: إمتى الطلاق بيبقى نعمة بعد سنين من الضغط والإهمال. مونتاج بكاميرتين وترجمة متزامنة بتبرز الكلمات المهمة.", en:"A clip from the “Relationships Talk” podcast with Sahar Abdel Latif: when divorce becomes a relief after years of pressure and neglect. Two-camera editing with synced captions that highlight the key words."},
+    client:{ar:"بودكاست كلام في العلاقات", en:"Relationships Talk podcast"}, tools:"Podcast editing · Captions", format:"9:16 · 38s" },
+  { id:"podcast-love", type:"motion", pos:"center 6%", video:"video/podcast-love.mp4", images:["img/podcast-love.jpg"],
+    title:{ar:"الحب مابيستمرش.. فإيه اللي بيبني البيت؟", en:"Love fades — so what builds a home?"},
+    desc:{ar:"مقطع من بودكاست «كلام في العلاقات» مع أ. سحر عبد اللطيف: لو الحب مش كفاية، إيه اللي بيكمّل معاك وبيبني بيت هادي.", en:"A clip from the “Relationships Talk” podcast with Sahar Abdel Latif: if love isn’t enough, what keeps a marriage going and builds a calm home."},
+    client:{ar:"بودكاست كلام في العلاقات", en:"Relationships Talk podcast"}, tools:"Podcast editing · Captions", format:"9:16 · 50s" },
+  { id:"podcast-tough", type:"motion", pos:"center 6%", video:"video/podcast-tough.mp4", images:["img/podcast-tough.jpg"],
+    title:{ar:"ليه الست ممكن تبقى مفترية؟", en:"Why can a woman become harsh?"},
+    desc:{ar:"مقطع من بودكاست «كلام في العلاقات» مع أ. سحر عبد اللطيف: قراءة لأسباب القسوة في العلاقات وارتفاع نسب الطلاق، مع رأي الضيف إسلام مصلح.", en:"A clip from the “Relationships Talk” podcast with Sahar Abdel Latif: the roots of harshness in relationships and rising divorce rates, with guest Islam Mosleh."},
+    client:{ar:"بودكاست كلام في العلاقات", en:"Relationships Talk podcast"}, tools:"Podcast editing · Captions", format:"9:16 · 59s" },
+  { id:"podcast-home", type:"motion", pos:"center 6%", video:"video/podcast-home.mp4", images:["img/podcast-home.jpg"],
+    title:{ar:"إيه اللي بيهد البيت؟", en:"What tears a home apart?"},
+    desc:{ar:"مقطع من بودكاست «كلام في العلاقات» مع أ. سحر عبد اللطيف: أصعب حاجة ممكن تهد البيت، وإزاي إعادة نفس الحوار كل مرة بتبقى المصيبة الكبرى.", en:"A clip from the “Relationships Talk” podcast with Sahar Abdel Latif: the hardest thing that can break a home, and why repeating the same argument becomes the real disaster."},
+    client:{ar:"بودكاست كلام في العلاقات", en:"Relationships Talk podcast"}, tools:"Podcast editing · Captions", format:"9:16 · 60s" },
+  { id:"podcast-stressed", type:"motion", pos:"center 6%", video:"video/podcast-stressed.mp4", images:["img/podcast-stressed.jpg"],
+    title:{ar:"إزاي الست تقول إنها مضغوطة؟", en:"How can a woman say she’s overwhelmed?"},
+    desc:{ar:"مقطع من بودكاست «كلام في العلاقات» مع أ. سحر عبد اللطيف: إزاي الست تعبّر عن الضغط في الوقت المناسب وبالطريقة اللي تخلي الطرف التاني يسمع.", en:"A clip from the “Relationships Talk” podcast with Sahar Abdel Latif: how to voice stress at the right moment and in a way the other person can hear."},
+    client:{ar:"بودكاست كلام في العلاقات", en:"Relationships Talk podcast"}, tools:"Podcast editing · Captions", format:"9:16 · 47s" },
+  { id:"sahar-listening", type:"motion", pos:"center 30%", video:"video/sahar-listening.mp4", images:["img/sahar-listening.jpg"],
+    title:{ar:"أ. سحر — الاستماع للفهم", en:"Sahar — Listening to understand"},
+    desc:{ar:"من حلقة تلفزيونية مسجلة: ريل عن قلة التواصل بين الزوجين، وإزاي تكون مستمع كويس بدل ما تدافع عن نفسك. مونتاج بإيقاع سريع وموشن جرافيك بيوضّح كل فكرة.", en:"Cut from a recorded TV episode: a reel on poor communication between spouses and how to truly listen instead of getting defensive. Fast-paced editing with motion graphics that illustrate each idea."},
+    client:{ar:"أ. سحر — الصحة النفسية والأسرة", en:"Sahar — Mental health & family"}, tools:"Editing · Motion graphics", format:"9:16 · 45s" },
+  { id:"sahar-criticism", type:"motion", pos:"center 30%", video:"video/sahar-criticism.mp4", images:["img/sahar-criticism.jpg"],
+    title:{ar:"أ. سحر — نقد يبني", en:"Sahar — Criticism that builds"},
+    desc:{ar:"من حلقة تلفزيونية مسجلة: الفرق بين النقد البنّاء والنقد اللي بيهد النفسية، وإزاي تختار الوقت والطريقة. أيقونات متحركة وعناوين بتلخص الكلام.", en:"Cut from a recorded TV episode: the difference between constructive criticism and the kind that tears you down, and how to choose the right time and way. Animated icons and headlines summarise each point."},
+    client:{ar:"أ. سحر — الصحة النفسية والأسرة", en:"Sahar — Mental health & family"}, tools:"Editing · Motion graphics", format:"9:16 · 57s" },
+  { id:"sahar-role-model", type:"motion", pos:"center 30%", video:"video/sahar-role-model.mp4", images:["img/sahar-role-model.jpg"],
+    title:{ar:"أ. سحر — قدوة مش مقارنة", en:"Sahar — A role model, not a comparison"},
+    desc:{ar:"من حلقة تلفزيونية مسجلة: ليه المقارنة بتأذي الأطفال، وإزاي القدوة تبقى شخصية عامة ملهمة مش ابن العم أو ابن الخالة. موشن جرافيك بيترجم الفكرة لصور.", en:"Cut from a recorded TV episode: why comparison hurts children, and how a role model can be an inspiring public figure rather than a cousin. Motion graphics turn the idea into visuals."},
+    client:{ar:"أ. سحر — الصحة النفسية والأسرة", en:"Sahar — Mental health & family"}, tools:"Editing · Motion graphics", format:"9:16 · 49s" },
+  { id:"sahar-battout", type:"motion", pos:"center 30%", video:"video/sahar-battout.mp4", images:["img/sahar-battout.jpg"],
+    title:{ar:"أ. سحر — مالك يا بطوط؟", en:"Sahar — “What’s wrong, sweetie?”"},
+    desc:{ar:"من حلقة تلفزيونية مسجلة: لما يكون فيه مشكلة والرد «مالك يا بطوط؟» كأن مفيش حاجة. ريل عن تفريغ التراكمات علشان البيت يتبني على أساس.", en:"Cut from a recorded TV episode: when there’s a real problem and the reply is “what’s wrong, sweetie?” as if nothing happened. A reel on clearing the build-up so the home stands on solid ground."},
+    client:{ar:"أ. سحر — الصحة النفسية والأسرة", en:"Sahar — Mental health & family"}, tools:"Editing · Motion graphics", format:"9:16 · 44s" },
+  { id:"pard-confession-1", type:"motion", pos:"center 40%", video:"video/pard-confession-1.mp4", images:["img/pard-confession-1.jpg"],
+    title:{ar:"بارد — اعترافات الدولاب #1", en:"PARD — Closet Confessions #1"},
+    desc:{ar:"سلسلة «اعترافات الدولاب»: الجاكيت اللي اتشترى من سنة ولسه بالتيكت بيحكي حكايته. موشن بوست بيضحّك وبيطلب من المتابعين يكتبوا «أنا» في الكومنتات.", en:"The “Closet Confessions” series: a jacket bought a year ago, tag still on, tells its story. A playful motion post that invites followers to comment “me”."},
+    client:{ar:"بارد PARD", en:"PARD ClosetAi"}, tools:"Motion graphics", format:"9:16 · 11s" },
+  { id:"pard-confession-2", type:"motion", pos:"center 40%", video:"video/pard-confession-2.mp4", images:["img/pard-confession-2.jpg"],
+    title:{ar:"بارد — اعترافات الدولاب #2", en:"PARD — Closet Confessions #2"},
+    desc:{ar:"الحلقة التانية: الفستان اللي اتشترى علشان فرح واتلبس مرة واحدة بس، ولسه مستني فرح تاني.", en:"Episode two: the dress bought for one wedding, worn once, still waiting for the next one."},
+    client:{ar:"بارد PARD", en:"PARD ClosetAi"}, tools:"Motion graphics", format:"9:16 · 11s" },
+  { id:"pard-thisorthat", type:"motion", pos:"center 40%", video:"video/pard-thisorthat.mp4", images:["img/pard-thisorthat.jpg"],
+    title:{ar:"بارد — ده ولا ده؟", en:"PARD — This or That?"},
+    desc:{ar:"بوست تفاعلي «ده ولا ده؟»: طقمين للشغل، كلاسيك ومريح وشيك، والمتابع يختار 1 ولا 2 في الكومنتات.", en:"An interactive “This or That?” post: two work outfits, classic vs. comfy-chic, and followers vote 1 or 2 in the comments."},
+    client:{ar:"بارد PARD", en:"PARD ClosetAi"}, tools:"Motion graphics", format:"9:16 · 10s" },
+  { id:"car-criticism", type:"carousel", pos:"center center",
+    images:[1,2,3,4,5,6,7].map(n=>"img/car-criticism-"+n+".jpg"),
+    title:{ar:"كلمة واحدة ممكن تبنيك أو تهدّك", en:"One word can build you or break you"},
+    desc:{ar:"كاروسيل من ٧ سلايدات لصفحة أ. سحر عبد اللطيف، مرافق لريل «نقد يبني»: الفرق بين النقد البنّاء والنقد اللي بيهز الثقة، أهمية الطريقة والتوقيت، ومثال لنفس الملاحظة بطريقتين، وفي الآخر دعوة للحفظ والمشاركة.", en:"A 7-slide carousel for Sahar Abdel Latif’s page, paired with the “Criticism that builds” reel: constructive vs. confidence-shaking criticism, why tone and timing matter, one note said two ways, and a closing call to save and share."},
+    client:{ar:"أ. سحر — الصحة النفسية والأسرة", en:"Sahar — Mental health & family"}, tools:"Carousel design", format:"4:5 · 7 slides" },
+  { id:"car-pard-types", type:"carousel", pos:"center center",
+    images:[1,2,3,4,5,6,7].map(n=>"img/car-pard-types-"+n+".jpg"),
+    title:{ar:"بارد — إنت أنهي نوع قدام الدولاب؟", en:"PARD — Which wardrobe type are you?"},
+    desc:{ar:"كاروسيل تفاعلي من ٧ سلايدات: ٥ أنواع للناس قدام الدولاب الصبح، من «المخطط اللي بيخون خطته» لـ«المتفرج»، برسومات بسيطة وعلامة مميزة لكل نوع، وفي الآخر المتابع يكتب رقمه في الكومنتات ويمنشن صاحبه.", en:"An interactive 7-slide carousel: five types of people facing the wardrobe in the morning, from “the planner who betrays his plan” to “the spectator”, with simple illustrations and a signature line for each, closing with a prompt to comment your number and tag a friend."},
+    client:{ar:"بارد PARD", en:"PARD ClosetAi"}, tools:"Carousel design · Illustration", format:"4:5 · 7 slides" },
+  { id:"car-mk-kids", type:"carousel", pos:"center center",
+    images:[2,3,4,5,6,7].map(n=>"img/car-mk-"+n+".jpg"),
+    title:{ar:"MK Clinics — أول زيارة للطفل", en:"MK Clinics — A child’s first visit"},
+    desc:{ar:"كاروسيل لعيادة أسنان MK بيطمّن الأهل: ليه الأطفال بتخاف من الكشف، وإزاي الدكتور بيتعامل مع الطفل، وصور حقيقية من جو العيادة، ونصايح قبل أول زيارة، وفي الآخر أرقام الحجز للفرعين.", en:"A carousel for MK dental clinic that reassures parents: why children fear check-ups, how the dentist handles them, real photos from the clinic, tips before the first visit, and booking numbers for both branches."},
+    client:{ar:"عيادة أسنان MK", en:"MK Dental Clinics"}, tools:"Carousel design", format:"4:5 · carousel" },
   { id:"brainrot-deck", type:"presentation", pos:"right center",
     images:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(n=>"img/brainrot-"+n+".jpg"),
     title:{ar:"التعفن الدماغي والديتوكس الرقمي", en:"Brain Rot & Digital Detox"},
@@ -386,31 +477,30 @@ const WORK = [
     title:{ar:"سيرة — الرمز والنظام البصري", en:"SIRAH — symbol & visual system"},
     desc:{ar:"المرحلة التالتة من الهوية: رمز Cadence طالع من خط اللوجو، بقواعد إنشاء وتنويعات، نظام Pattern، وتطبيقات على الهدوم والموقع والسوشيال والتغليف.", en:"Phase three of the identity: the Cadence symbol grown from the logo’s hairline, with construction rules, variations, a pattern system and applications across garments, web, social and packaging."},
     client:{ar:"سيرة", en:"SIRAH"}, tools:"Visual language system", format:"Brand guidelines" },
+  { id:"pard-fb-cover", type:"design",
+    images:["img/pard-fb-cover.jpg"],
+    title:{ar:"بارد — غلاف صفحة فيسبوك", en:"PARD — Facebook cover"},
+    desc:{ar:"غلاف صفحة فيسبوك لبارد (1640×624): دولاب فاخر بإضاءة دافية على اليمين، واللوجو والرسالة «خزانتك الإلكترونية، تنسيق أذكى» وزرار «ابدأ مجانًا» على الشمال.", en:"A Facebook cover for PARD (1640×624): a warmly lit luxury wardrobe on one side, the logo, the line “your digital closet, smarter styling” and a “Start free” button on the other."},
+    client:{ar:"بارد PARD", en:"PARD ClosetAi"}, tools:"Social cover design", format:"1640×624" },
+  { id:"sirah-marks", type:"design", pos:"center center",
+    images:["img/sirah-mark-1.jpg","img/sirah-mark-2.jpg"],
+    title:{ar:"سيرة — علامات التوقيع", en:"SIRAH — Signature marks"},
+    desc:{ar:"نسختين من علامة سيرة للتطريز والليبل: «Quiet Forms by Sara Boghdady» بشكل مربع، و«Founded by Sara Boghdady» بشكل عرضي، بنفس الخط الرفيع والفريم.", en:"Two versions of the SIRAH mark for embroidery and labels: a square “Quiet Forms by Sara Boghdady” and a wide “Founded by Sara Boghdady”, sharing the same hairline and frame."},
+    client:{ar:"سيرة", en:"SIRAH"}, tools:"Logo lockups", format:"Square · Wide" },
+  { id:"sirah-print", type:"design", tall:false, cover:"img/sirah-print-cover.jpg",
+    images:[1,2,3,4].map(n=>"img/sirah-print-"+n+".jpg"),
+    title:{ar:"سيرة — كروت مطبوعة مع الأوردر", en:"SIRAH — Order insert cards"},
+    desc:{ar:"كارتين مطبوعين بيتحطوا مع كل أوردر بنفس هوية سيرة: كارت شكر (A6) فيه QR لحسابات البراند على الوش، وكود خصم للطلب الجاي على الضهر، وكارت دعاء لبس الثوب الجديد (70×100 مم) بعبارة «تلبسيها بالهنا».", en:"Two printed inserts that ship with every order in the SIRAH identity: an A6 thank-you card with QR codes to the brand’s socials and a next-order discount code on the back, plus a 70×100 mm card with the prayer for wearing new clothes."},
+    client:{ar:"سيرة", en:"SIRAH"}, tools:"Print design", format:"A6 · 70×100 mm" },
   { id:"forma-identity", type:"design", pos:"left center",
     images:[1,2,3,4,5,6,7,8,9].map(n=>"img/forma-"+n+".jpg"),
     title:{ar:"FORMA — هوية بصرية", en:"FORMA — visual identity"},
     desc:{ar:"هوية لاستوديو تصميم مبنية على أربع موديولات ولون إشارة واحد: لوجو، خطوط، نظام شبكي، بوسترات، حملة سوشيال، موقع، ومطبوعات. ٩ فريمات Case Study.", en:"An identity for a design studio built on four modules and one signal colour: logo, type, grid system, posters, a social campaign, website and print. Nine case-study frames."},
     client:{ar:"استوديو FORMA", en:"FORMA Studio"}, tools:"Visual identity", format:"9 frames · 16:10" },
-  { id:"tumaili-post", type:"design", concept:true, images:["img/design-tumaili.jpg"],
-    title:{ar:"بن الطميلي — بوست إطلاق", en:"Bin Al-Tumaili — launch post"},
-    desc:{ar:"بوست سوشيال لبراند قهوة بدوية: نقشة السدو، دلّة ذهبية، وخط كوفي يحكي روح البادية.", en:"Social post for a Bedouin coffee brand: Sadu weave pattern, a golden dallah and a Kufic headline that carries the desert spirit."},
-    client:{ar:"بن الطميلي", en:"Bin Al-Tumaili"}, tools:"Illustration · Typography", format:"1080×1350" },
-  { id:"layan-identity", type:"design", concept:true, pos:"left center", images:["img/design-layan.jpg"],
-    title:{ar:"ليان — هوية بصرية", en:"LAYAN — brand identity"},
-    desc:{ar:"هوية كاملة لبراند ملابس محتشمة وعصرية: لوجو، ألوان، خطوط، نقشة، وتاج المنتج.", en:"A full identity for a modest, modern fashion label: logo, palette, type, pattern and hang tag."},
-    client:{ar:"براند ملابس (مفهوم)", en:"Fashion label (concept)"}, tools:"Branding · Identity", format:"1600×1100" },
   { id:"workshop-poster", type:"design", concept:true, images:["img/design-workshop.jpg"],
     title:{ar:"Create with AI — بوستر ورشة", en:"Create with AI — workshop poster"},
     desc:{ar:"بوستر لورشة صناعة محتوى بالذكاء الاصطناعي، بلمسة سينمائية: timecode، شريط فيلم، ودوائر عدسة.", en:"Poster for an AI content workshop with a cinematic touch: timecode, film strip and lens rings."},
     client:{ar:"Sara Creates", en:"Sara Creates"}, tools:"Poster · Layout", format:"1080×1350" },
-  { id:"zidan-post", type:"design", concept:true, images:["img/design-zidan.jpg"],
-    title:{ar:"زيدان — إعلان مراتب", en:"Zidan — mattress ad"},
-    desc:{ar:"إعلان بهوية زيدان الخضراء: سماء ليل، طبقات المرتبة، ورسالة واضحة عن جودة النوم.", en:"A calm ad for a mattress store: a night sky, the mattress layers and a clear message about better sleep."},
-    client:{ar:"زيدان", en:"Zidan"}, tools:"Ad design · Illustration", format:"1080×1080" },
-  { id:"reach-story", type:"design", concept:true, images:["img/design-story.jpg"],
-    title:{ar:"٣ أخطاء بتقلل الريتش — ستوري", en:"3 reach mistakes — story"},
-    desc:{ar:"ستوري تعليمية بتصميم نظيف ومقروء، معمولة عشان الناس تحفظها وترجعلها.", en:"An educational story with a clean, readable layout, designed to be saved and revisited."},
-    client:{ar:"Sara Creates", en:"Sara Creates"}, tools:"Content design", format:"1080×1920" },
   { id:"tumaili-deck", type:"presentation", concept:true, pos:"right center",
     images:["img/deck-1.jpg","img/deck-2.jpg","img/deck-3.jpg","img/deck-4.jpg","img/deck-5.jpg","img/deck-6.jpg","img/deck-7.jpg"],
     title:{ar:"خطة إطلاق بن الطميلي", en:"Bin Al-Tumaili — brand launch plan"},
@@ -438,9 +528,13 @@ const SECTIONS = [
                   en:["I build Shopify stores & websites","Online stores ready to sell: design, product setup, a complete mobile experience and a customer guide."]},
   {key:"ai-video", ar:["فيديوهات بالذكاء الاصطناعي","إعلانات وأفلام قصيرة للبراندات، من الفكرة والسكريبت لحد آخر مشهد."],
                    en:["AI videos","Ads and short brand films, from idea and script to the final shot."]},
+  {key:"motion", ar:["موشن جرافيك ومونتاج","ريلز وبوستات متحركة بتجمع المونتاج والموشن جرافيك، معمولة علشان توقف السكرول وتوصّل الفكرة بسرعة."],
+                 en:["Motion & editing","Reels and animated posts that blend editing with motion graphics, built to stop the scroll and land the idea fast."]},
   {key:"editing", ar:["مونتاج","ريلز وإعلانات بإيقاع يشدّ من أول ثانية."], en:["Video editing","Reels and ads with a rhythm that hooks from the first second."]},
   {key:"design", ar:["هويات بصرية وديزاين","لوجوهات، أنظمة بصرية كاملة، بوستات وإعلانات. الأعمال المكتوب عليها Concept تصميمات مفاهيمية."],
                  en:["Brand identity & design","Logos, full visual systems, posts and ads. Pieces marked Concept are self-initiated concept work."]},
+  {key:"carousel", ar:["كاروسيل سوشيال ميديا","بوستات كاروسيل بتشرح فكرة كاملة في كام سلايد، بتتحفظ وتتشارك."],
+                   en:["Social media carousels","Carousel posts that explain a full idea in a few slides, made to be saved and shared."]},
   {key:"presentation", ar:["برزنتيشن","عروض أكاديمية وتسويقية بتحكي قصة واضحة وتتشاف بسهولة."],
                        en:["Presentations","Academic and marketing decks that tell a clear story and read at a glance."]},
 ];
@@ -460,7 +554,7 @@ const T = {
     about_p2:"كل مشروع بيبدأ بسؤال: عايزين الناس تحس بإيه؟ وبعدها كل لون وخط وحركة بيخدم الإحساس ده.",
     contact_kick:"Contact", contact_title:"يلا نبدأ مشروعك", contact_sub:"ابعت فكرتك على واتساب، وهرد عليك بخطة واضحة وعرض سعر.", contact_btn:"ابدأ المحادثة", email:"الإيميل",
     concept:"Concept", view:"عرض", client:"العميل", tools:"المجال", format:"المقاس", visit:"زيارة الموقع", items:"أعمال",
-    strip:["ديزاين بالذكاء الاصطناعي","فيديوهات AI","مواقع","متاجر Shopify","برزنتيشن","هوية بصرية","مونتاج"]
+    strip:["ديزاين بالذكاء الاصطناعي","فيديوهات AI","موشن جرافيك ومونتاج","كاروسيل","مواقع","متاجر Shopify","برزنتيشن","هوية بصرية"]
   },
   en:{
     nav_work:"Work", nav_services:"Services", nav_about:"About", nav_contact:"Contact",
@@ -476,7 +570,7 @@ const T = {
     about_p2:"Every project starts with one question: how should people feel? Then every color, typeface and motion serves that feeling.",
     contact_kick:"Contact", contact_title:"Let’s start your project", contact_sub:"Send your idea on WhatsApp and I’ll reply with a clear plan and a quote.", contact_btn:"Start the conversation", email:"Email",
     concept:"Concept", view:"View", client:"Client", tools:"Discipline", format:"Format", visit:"Visit website", items:"items",
-    strip:["AI designs","AI videos","Websites","Shopify stores","Presentations","Brand identity","Video editing"]
+    strip:["AI designs","AI videos","Motion & editing","Carousels","Websites","Shopify stores","Presentations","Brand identity"]
   }
 };
 
@@ -489,8 +583,8 @@ const SERVICES = [
    en:["Websites & Shopify stores","Brand websites and online stores ready to sell, in the brand’s own identity."]},
   {ar:["برزنتيشن","عروض تقديمية للعملاء والمستثمرين بتحكي قصة واضحة وتتشاف بسهولة."],
    en:["Presentations","Pitch and client decks that tell a clear story and read at a glance."]},
-  {ar:["مونتاج","مونتاج ريلز وفيديوهات إعلانية بإيقاع يشدّ من أول ثانية."],
-   en:["Video editing","Reels and ad edits with a rhythm that hooks from the first second."]},
+  {ar:["موشن جرافيك ومونتاج","ريلز وفيديوهات متقطّعة بإيقاع، عليها موشن جرافيك ونصوص بتوضح الفكرة وتشدّ من أول ثانية."],
+   en:["Motion & editing","Reels and edits with rhythm, layered with motion graphics and text that land the idea from the first second."]},
 ];
 
 let lang = "ar", filter = "all";
@@ -514,13 +608,13 @@ function applyLang(){
 }
 
 function card(w, feature){
-  const isVid = w.type === "ai-video" || w.type === "editing", d = T[lang];
+  const isVid = w.type === "ai-video" || w.type === "editing" || w.type === "motion", d = T[lang];
   return `<button class="item rv" type="button" data-id="${w.id}" aria-label="${esc(d.view)}: ${esc(w.title[lang])}">
       <div class="im" style="--pos:${w.pos||'center top'}"><img src="${w.cover||w.images[0]}" alt="" loading="lazy">
         ${w.concept ? `<span class="badge mono">${d.concept}</span>` : ""}
         ${isVid && w.video ? `<video class="pv" src="${w.video}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ""}
         ${isVid ? `<span class="play"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>` : ""}
-        ${w.type === "presentation" ? `<span class="badge mono" style="inset-inline-start:auto;inset-inline-end:12px">${w.images.length} slides</span>` : ""}
+        ${(w.type === "presentation" || w.type === "carousel") ? `<span class="badge mono" style="inset-inline-start:auto;inset-inline-end:12px">${w.images.length} slides</span>` : ""}
       </div>
       <div class="meta"><span class="cat">${esc(w.client ? w.client[lang] : "")}</span><h3>${esc(w.title[lang])}</h3>
         <p>${esc(w.tools || "")}</p>
